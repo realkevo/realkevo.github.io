@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#103c2d">
+<meta name="theme-color" content="#e91e63">
 
-<title>Becky, Will You Be Mine? ❤️🎄</title>
+<title>Becky, Will You Be Mine? ❤️</title>
 
 <style>
 * {
@@ -28,9 +28,13 @@ body {
     width: 100%;
     font-family: 'Segoe UI', sans-serif;
 
-    background:
-        radial-gradient(circle at top, rgba(255,255,255,.15), transparent 45%),
-        linear-gradient(145deg, #0b3025, #14543b, #092b22);
+    background: linear-gradient(
+        145deg,
+        #8b1538,
+        #e91e63,
+        #ff8fa3,
+        #c9184a
+    );
 
     display: flex;
     justify-content: center;
@@ -65,21 +69,21 @@ body {
     height: 18px;
     border-radius: 50%;
 
-    background: #ffdf70;
-    box-shadow: 0 0 14px #ffdf70;
+    background: #ffb6c9;
+    box-shadow: 0 0 14px #ffb6c9;
 
     animation: glow 1.5s infinite alternate;
 }
 
 .light:nth-child(2n) {
-    background: #ff4d5a;
-    box-shadow: 0 0 14px #ff4d5a;
+    background: #ff334f;
+    box-shadow: 0 0 14px #ff334f;
     animation-delay: .5s;
 }
 
 .light:nth-child(3n) {
-    background: #72edaa;
-    box-shadow: 0 0 14px #72edaa;
+    background: #ffffff;
+    box-shadow: 0 0 14px #ffffff;
     animation-delay: .9s;
 }
 
@@ -103,16 +107,20 @@ body {
     margin: auto;
     flex-shrink: 0;
 
-    background: linear-gradient(145deg, #fffdf5, #fff1e7);
+    background: linear-gradient(
+        145deg,
+        #fff5f7,
+        #ffe0e8
+    );
 
     padding: 38px 25px;
     border-radius: 28px;
 
-    border: 3px solid #d9b76b;
+    border: 3px solid #ff799b;
 
     box-shadow:
-        0 15px 50px rgba(0,0,0,.3),
-        0 0 25px rgba(255,215,120,.15);
+        0 15px 50px rgba(100, 0, 30, .3),
+        0 0 25px rgba(255, 190, 210, .25);
 
     position: relative;
     z-index: 2;
@@ -137,14 +145,6 @@ body {
     }
 }
 
-.greeting {
-    color: #18734b;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
 /* HEART ANIMATION */
 
 .heart {
@@ -165,21 +165,21 @@ body {
 /* TEXT */
 
 h1 {
-    color: #a92132;
+    color: #c9184a;
     font-size: 28px;
     margin: 17px 0;
     line-height: 1.35;
 }
 
 p {
-    color: #55534c;
+    color: #65404b;
     font-size: 16px;
     line-height: 1.8;
     margin-bottom: 22px;
 }
 
 .divider {
-    color: #c69b43;
+    color: #e75480;
     font-size: 21px;
     margin: 15px 0;
 }
@@ -207,12 +207,17 @@ button {
 /* YES BUTTON */
 
 #yes {
-    background: linear-gradient(135deg, #d51d38, #a30e27);
+    background: linear-gradient(
+        135deg,
+        #ff4d79,
+        #c9184a
+    );
+
     color: white;
 
-    border: 2px solid #f1cb75;
+    border: 2px solid #ffb6c9;
 
-    box-shadow: 0 6px 18px rgba(165,15,40,.25);
+    box-shadow: 0 6px 18px rgba(201, 24, 74, .3);
 
     transition: transform .2s;
     z-index: 3;
@@ -229,10 +234,10 @@ button {
     left: -200px;
     top: -200px;
 
-    background: #fffdf5;
-    color: #a92132;
+    background: #fff5f7;
+    color: #c9184a;
 
-    border: 2px solid #d9b76b;
+    border: 2px solid #ff799b;
 
     z-index: 10;
 
@@ -252,9 +257,9 @@ button {
     position: fixed;
     top: -30px;
 
-    color: white;
+    color: #fff5f7;
     font-size: 17px;
-    opacity: .8;
+    opacity: .85;
 
     pointer-events: none;
     z-index: 1;
@@ -269,7 +274,7 @@ button {
     }
 
     15% {
-        opacity: .8;
+        opacity: .85;
     }
 
     100% {
@@ -285,7 +290,6 @@ button {
     bottom: -30px;
 
     font-size: 22px;
-
     animation: floatUp linear forwards;
 
     opacity: .8;
@@ -309,7 +313,7 @@ button {
     }
 }
 
-/* YES CELEBRATION SCREEN */
+/* SUCCESS SCREEN */
 
 #success {
     display: none;
@@ -317,7 +321,7 @@ button {
 
 #success h1 {
     font-size: 32px;
-    color: #b51d34;
+    color: #c9184a;
 }
 
 .big-heart {
@@ -326,27 +330,18 @@ button {
 }
 
 #success p {
-    color: #18734b;
+    color: #a52a50;
     font-size: 17px;
     font-weight: 600;
 }
 
-.christmas-footer {
-    color: #b18a39;
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: 22px;
-    letter-spacing: 1px;
-}
-
-/* CELEBRATION EMOJIS */
+/* CELEBRATION */
 
 .confetti {
     position: fixed;
     top: -30px;
 
     font-size: 27px;
-
     animation: fall 3s linear forwards;
 
     pointer-events: none;
@@ -421,10 +416,6 @@ button {
 
         <div class="wreath">🎄✨🎁</div>
 
-        <div class="greeting">
-            A LITTLE CHRISTMAS SURPRISE
-        </div>
-
         <div class="heart">❤️</div>
 
         <h1>Hey Becky! 🥰</h1>
@@ -467,15 +458,9 @@ button {
         </p>
 
         <div class="buttons">
-
             <button id="yes" onclick="sayYes()">
                 YES! ❤️🎁
             </button>
-
-        </div>
-
-        <div class="christmas-footer">
-            MADE WITH LOVE FOR BECKY ❤️
         </div>
 
     </div>
@@ -522,10 +507,6 @@ button {
             💑 🎁 🌹 ❤️
         </div>
 
-        <div class="christmas-footer">
-            HERE'S TO US! 🥂
-        </div>
-
     </div>
 
 </div>
@@ -544,9 +525,7 @@ const noButton = document.getElementById("no");
 const yesButton = document.getElementById("yes");
 
 
-// ------------------------------------
-// POSITION NO BESIDE THE YES BUTTON
-// ------------------------------------
+// POSITION NO BESIDE YES
 
 function positionNo() {
 
@@ -555,13 +534,11 @@ function positionNo() {
     let x = rect.right + 12;
     let y = rect.top;
 
-    // Place NO beneath YES if there isn't enough horizontal space
     if (x + noButton.offsetWidth > window.innerWidth - 10) {
         x = Math.max(10, rect.left);
         y = rect.bottom + 15;
     }
 
-    // Keep NO inside the visible screen
     x = Math.max(10, Math.min(
         x,
         window.innerWidth - noButton.offsetWidth - 10
@@ -574,12 +551,11 @@ function positionNo() {
 
     noButton.style.left = x + "px";
     noButton.style.top = y + "px";
+
 }
 
 
-// ------------------------------------
 // MAKE NO RUN AWAY
-// ------------------------------------
 
 function moveNo() {
 
@@ -600,20 +576,12 @@ function moveNo() {
     noButton.style.left = newX + "px";
     noButton.style.top = newY + "px";
 
-    // Give NO a playful wiggle
+    // Playful button wiggle
     noButton.animate([
-        {
-            transform: "rotate(0deg) scale(1)"
-        },
-        {
-            transform: "rotate(-10deg) scale(1.1)"
-        },
-        {
-            transform: "rotate(10deg) scale(1.1)"
-        },
-        {
-            transform: "rotate(0deg) scale(1)"
-        }
+        { transform: "rotate(0deg) scale(1)" },
+        { transform: "rotate(-10deg) scale(1.1)" },
+        { transform: "rotate(10deg) scale(1.1)" },
+        { transform: "rotate(0deg) scale(1)" }
     ], {
         duration: 220
     });
@@ -621,9 +589,7 @@ function moveNo() {
 }
 
 
-// ------------------------------------
 // DESKTOP: ESCAPE WHEN MOUSE APPROACHES
-// ------------------------------------
 
 document.addEventListener("pointermove", function(e) {
 
@@ -646,9 +612,7 @@ document.addEventListener("pointermove", function(e) {
 });
 
 
-// ------------------------------------
 // MOBILE: ESCAPE WHEN TOUCHED
-// ------------------------------------
 
 noButton.addEventListener("pointerdown", function(e) {
 
@@ -663,7 +627,8 @@ noButton.addEventListener("pointerdown", function(e) {
 }, { passive: false });
 
 
-// Extra protection against clicking NO
+// EXTRA PROTECTION AGAINST CLICKING NO
+
 noButton.addEventListener("click", function(e) {
 
     e.preventDefault();
@@ -673,9 +638,7 @@ noButton.addEventListener("click", function(e) {
 });
 
 
-// ------------------------------------
 // HANDLE SCREEN RESIZING
-// ------------------------------------
 
 window.addEventListener("resize", function() {
 
@@ -684,9 +647,7 @@ window.addEventListener("resize", function() {
 });
 
 
-// ------------------------------------
 // YES: CHRISTMAS CELEBRATION
-// ------------------------------------
 
 function sayYes() {
 
@@ -696,22 +657,12 @@ function sayYes() {
 
     noButton.style.display = "none";
 
-    // Romantic Christmas celebration emojis
     const emojis = [
-        "❤️",
-        "💖",
-        "💕",
-        "💘",
-        "🌹",
-        "💗",
-        "💋",
-        "🎄",
-        "🎁",
-        "❄️",
-        "✨"
+        "❤️", "💖", "💕", "💘",
+        "🌹", "💗", "💋", "🎄",
+        "🎁", "❄️", "✨"
     ];
 
-    // Release 85 falling celebration emojis
     for (let i = 0; i < 85; i++) {
 
         setTimeout(() => {
@@ -736,7 +687,7 @@ function sayYes() {
 
     }
 
-    // Scroll to the celebration message
+    // Return to the top for the celebration message
     window.scrollTo({
         top: 0,
         behavior: "smooth"
@@ -745,9 +696,7 @@ function sayYes() {
 }
 
 
-// ------------------------------------
 // FALLING CHRISTMAS SNOW
-// ------------------------------------
 
 function createSnow() {
 
@@ -774,16 +723,10 @@ function createSnow() {
 setInterval(createSnow, 250);
 
 
-// ------------------------------------
 // FLOATING ROMANTIC HEARTS
-// ------------------------------------
 
 const hearts = [
-    "❤️",
-    "💕",
-    "💖",
-    "💗",
-    "💘"
+    "❤️", "💕", "💖", "💗", "💘"
 ];
 
 function createHeart() {
@@ -809,9 +752,7 @@ function createHeart() {
 setInterval(createHeart, 700);
 
 
-// ------------------------------------
-// INITIALIZE BUTTON AFTER PAGE LOADS
-// ------------------------------------
+// INITIALIZE AFTER PAGE LOAD
 
 window.addEventListener("load", function() {
 
