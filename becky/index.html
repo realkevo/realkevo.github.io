@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff758c">
+<title>Becky, Will You Be Mine? ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc3a0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+}
+
+.card {
+    width: 90%;
+    max-width: 460px;
+    background: rgba(255,255,255,0.95);
+    padding: 40px 25px;
+    border-radius: 30px;
+    box-shadow: 0 15px 50px rgba(150, 0, 50, 0.2);
+    position: relative;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 65px;
+    animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    color: #e91e63;
+    font-size: 29px;
+    margin: 18px 0;
+}
+
+p {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 25px;
+}
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff2e75;
+    color: white;
+    box-shadow: 0 5px 15px rgba(255, 46, 117, 0.3);
+    transition: transform 0.2s;
+}
+
+#yes:hover {
+    transform: scale(1.12);
+    background: #e6005c;
+}
+
+#no {
+    background: #eeeeee;
+    color: #555;
+    position: fixed;
+    z-index: 10;
+    transition: left 0.18s ease, top 0.18s ease;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 22px;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#success {
+    display: none;
+}
+
+#success h1 {
+    font-size: 33px;
+}
+
+.big-heart {
+    font-size: 85px;
+    animation: heartbeat 1s infinite;
+}
+
+#success p {
+    color: #e91e63;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    font-size: 28px;
+    animation: fall 3s linear forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width: 400px) {
+    h1 { font-size: 25px; }
+    .card { padding: 32px 18px; }
+    button { padding: 13px 24px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div id="question">
+
+        <div class="heart">💖</div>
+
+        <h1>Hey Becky! 🥰</h1>
+
+        <p>
+            There's something I've been wanting
+            to tell you... ❤️
+            <br><br>
+
+            I don't know whether you realize
+            how special you are, but you have
+            a beautiful way of making someone smile.
+            <br><br>
+
+            And honestly, I've been thinking
+            about asking you something special...
+        </p>
+
+        <h1>Becky, will you be my girlfriend? 💍❤️</h1>
+
+        <p>
+            So, what do you say, beautiful? 🥹
+        </p>
+
+        <div class="buttons">
+            <button id="yes" onclick="sayYes()">
+                YES! ❤️
+            </button>
+        </div>
+
+    </div>
+
+    <div id="success">
+
+        <div class="big-heart">💘</div>
+
+        <h1>YAAAAAY, BECKY!!! 🥳❤️</h1>
+
+        <p>
+            You just made me the happiest person! 🥹
+            <br><br>
+
+            Becky, I hope this is the beginning
+            of something beautiful between us.
+            <br><br>
+
+            More smiles, more laughter,
+            beautiful memories and countless
+            reasons to make each other happy.
+            <br><br>
+
+            I'm really glad you said YES! ❤️
+            <br><br>
+
+            Here's to us, Becky! 🥂💕
+        </p>
+
+        <div style="font-size:35px;">
+            💑 💋 🌹 ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<button id="no">NO 🙈</button>
+
+<script>
+const noButton = document.getElementById("no");
+
+// Place the NO button near the question
+function positionNo() {
+    const card = document.querySelector(".card");
+    const yes = document.getElementById("yes");
+
+    const rect = yes.getBoundingClientRect();
+
+    let x = rect.right + 18;
+    let y = rect.top;
+
+    if (x + noButton.offsetWidth > window.innerWidth - 10) {
+        x = Math.max(10, rect.left - noButton.offsetWidth - 18);
+    }
+
+    if (x < 10) {
+        x = window.innerWidth - noButton.offsetWidth - 10;
+        y = rect.bottom + 15;
+    }
+
+    noButton.style.left = x + "px";
+    noButton.style.top = y + "px";
+}
+
+positionNo();
+
+// Make NO run away!
+function moveNo() {
+    const padding = 15;
+
+    const maxX = window.innerWidth - noButton.offsetWidth - padding;
+    const maxY = window.innerHeight - noButton.offsetHeight - padding;
+
+    const newX = padding + Math.random() * Math.max(0, maxX - padding);
+    const newY = padding + Math.random() * Math.max(0, maxY - padding);
+
+    noButton.style.left = newX + "px";
+    noButton.style.top = newY + "px";
+}
+
+// Detect approaching mouse
+document.addEventListener("pointermove", function(e) {
+
+    if (e.pointerType === "touch") return;
+
+    const rect = noButton.getBoundingClientRect();
+
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    const distance = Math.hypot(
+        e.clientX - centerX,
+        e.clientY - centerY
+    );
+
+    if (distance < 110) {
+        moveNo();
+    }
+});
+
+// Escape whenever Becky touches NO
+noButton.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+}, { passive: false });
+
+// Escape if somehow clicked
+noButton.addEventListener("click", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+window.addEventListener("resize", positionNo);
+
+// YES button celebration
+function sayYes() {
+
+    document.getElementById("question").style.display = "none";
+
+    document.getElementById("success").style.display = "block";
+
+    noButton.style.display = "none";
+
+    const emojis = ["❤️", "💖", "💕", "💘", "🌹", "💗", "💋"];
+
+    for (let i = 0; i < 70; i++) {
+
+        setTimeout(() => {
+
+            const item = document.createElement("div");
+
+            item.className = "confetti";
+
+            item.innerHTML =
+                emojis[Math.floor(Math.random() * emojis.length)];
+
+            item.style.left = Math.random() * 100 + "vw";
+
+            item.style.animationDuration =
+                (2 + Math.random() * 3) + "s";
+
+            document.body.appendChild(item);
+
+            setTimeout(() => item.remove(), 5000);
+
+        }, i * 45);
+    }
+}
+
+// Floating romantic hearts
+const hearts = ["❤️", "💕", "💖", "💗", "💘"];
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+
+    heart.innerHTML =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 450);
+
+</script>
+
+</body>
+</html>
